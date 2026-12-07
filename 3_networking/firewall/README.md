@@ -12,6 +12,8 @@ Last updated: 2026-02-09
 
 > [!NOTE]
 > The subnet used for Azure Firewall **must** be named `AzureFirewallSubnet` and sized at least /26.
+> This sample creates its own VNet and subnet; it does not accept a subnet ID,
+> create firewall rules, or route workloads through the firewall.
 
 <p align="center">
     <img width="800" alt="image" src="https://github.com/user-attachments/assets/7614ce31-c57d-41ce-a9f2-307c29cb0f3d">
@@ -32,7 +34,10 @@ Last updated: 2026-02-09
 | `location` | The Azure region to deploy resources | string | `"eastus"` |
 | `firewall_name` | The name of the Azure Firewall | string | `"my-azfw"` |
 | `public_ip_name` | The name of the public IP address for the firewall | string | `"my-azfw-pip"` |
-| `subnet_id` | The ID of the subnet for the Azure Firewall | string | `".../subnets/AzureFirewallSubnet"` |
+| `vnet_name` | The name of the virtual network to create | string | `"my-vnet"` |
+| `vnet_address_space` | Address spaces for the virtual network | list(string) | `["10.0.0.0/16"]` |
+| `subnet_name` | The subnet name, required to be AzureFirewallSubnet | string | `"AzureFirewallSubnet"` |
+| `subnet_address_prefixes` | Address prefixes for the firewall subnet | list(string) | `["10.0.1.0/26"]` |
 
 ## Usage
 

@@ -11,7 +11,7 @@ Last updated: 2026-02-09
 > This template contains Terraform configurations to create and manage Azure Container Instances with dependencies on a Resource Group. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]
-> The Container Instances depend on the Resource Group. Terraform ensures that these resources are created before the Container Instances by using the `depends_on` argument in the configuration.
+> The container group references the Resource Group, establishing an implicit dependency.
 
 <p align="center">
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/d7594589-5fdf-4758-b334-a71f0dc7c2e9">

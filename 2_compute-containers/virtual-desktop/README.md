@@ -19,7 +19,7 @@ Last updated: 2026-02-09
 > This template contains Terraform configurations to create and manage an Azure Virtual Desktop (AVD) environment with dependencies on a Resource Group, Virtual Network, and Subnet. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]
-> The AVD environment depends on the Resource Group, Virtual Network, and Subnet. Terraform ensures that these resources are created before the AVD environment by using the `depends_on` argument in the configuration.
+> Resource references establish the dependencies for the AVD components and VMs.
 
 <p align="center">
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/f3112a03-a3a1-4f10-80a1-42ef8d1f29f6">

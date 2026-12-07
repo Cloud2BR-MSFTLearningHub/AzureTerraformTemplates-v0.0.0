@@ -11,7 +11,9 @@ Last updated: 2026-02-09
 > This template contains Terraform configurations to create and manage an Azure Traffic Manager profile, including DNS configuration and endpoint monitoring.
 
 > [!NOTE]
-> This Traffic Manager configuration uses best practices for routing, monitoring, and DNS setup.
+> The template creates a profile and monitor configuration but no endpoints.
+> Add and validate endpoints and choose routing and monitoring settings for
+> your workload before relying on the profile.
 
 <p align="center">
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/32680750-b3c9-4149-b0a9-677bcaccffca">

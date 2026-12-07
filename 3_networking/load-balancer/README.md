@@ -11,7 +11,11 @@ Last updated: 2026-02-09
 > This template contains Terraform configurations to create and manage an Azure Load Balancer with its associated components including public IP, backend pool, health probe, and load balancing rules.
 
 > [!NOTE]
-> The Load Balancer configuration uses Standard SKU which provides enhanced features and scalability compared to Basic SKU.
+> The SKU is selected through `lb_sku`; use Standard for this Azure Resource
+> Manager sample. Basic Load Balancer retired September 30, 2025, subject to
+> [limited exceptions](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-basic-upgrade-guidance).
+> The template creates an empty backend pool; add backend members and validate
+> connectivity before expecting it to serve traffic.
 
 <p align="center">
     <img width="750" alt="image" src="https://github.com/user-attachments/assets/b4f46023-3b27-4ff3-a637-dfc9deedf4aa">

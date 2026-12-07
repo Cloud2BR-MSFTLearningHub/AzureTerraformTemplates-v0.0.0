@@ -11,7 +11,9 @@ Last updated: 2026-02-09
 > This template contains Terraform configurations to create and manage an Azure VPN Gateway, including a virtual network, GatewaySubnet, and public IP.
 
 > [!NOTE]
-> The subnet used for Azure VPN Gateway **must** be named `GatewaySubnet` and sized at least /27.
+> The subnet must be named `GatewaySubnet`. Microsoft recommends /27 or larger;
+> review the [gateway subnet guidance](https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-create-gateway-portal)
+> and size for your chosen configuration. This sample creates a gateway but no VPN connection.
 
 <p align="center">
     <img width="700" alt="image" src="https://github.com/user-attachments/assets/c87943f7-5550-4e59-8059-3c236ec00f53">

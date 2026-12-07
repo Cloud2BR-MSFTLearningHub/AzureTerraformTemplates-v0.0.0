@@ -17,7 +17,7 @@ Last updated: 2026-02-09
 > This template contains Terraform configurations to create and manage an Azure Kubernetes Service (AKS) cluster with dependencies on a Resource Group, Virtual Network, and Subnet. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]
-> The AKS cluster depends on the Resource Group, Virtual Network, and Subnet. Terraform ensures that these resources are created before the AKS cluster by using the `depends_on` argument in the configuration.
+> The cluster references its Resource Group and subnet, establishing implicit dependencies on the network resources.
 
 <p align="center">
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/b0461665-8c19-4e10-a0ae-2a79edf3658c">
