@@ -8,6 +8,14 @@ Last updated: 2026-02-09
 
 ----------
 
+> [!IMPORTANT]
+> This sample creates the host pool, application group, workspace and two
+> Windows VMs, but it does not join the VMs to an identity domain, install and
+> register the session host agent, or assign users to the application group.
+> It is not a usable end-to-end desktop deployment. Complete and validate
+> those steps using the [Azure Virtual Desktop documentation](https://learn.microsoft.com/en-us/azure/virtual-desktop/overview).
+> Protect Terraform state containing the VM administrator password.
+
 > This template contains Terraform configurations to create and manage an Azure Virtual Desktop (AVD) environment with dependencies on a Resource Group, Virtual Network, and Subnet. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]

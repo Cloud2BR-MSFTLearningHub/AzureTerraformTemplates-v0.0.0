@@ -11,7 +11,10 @@ Last updated: 2026-02-09
 > This template contains Terraform configurations to create and manage an Azure Front Door Standard/Premium profile, including frontend endpoint, backend pool, health probe, and routing rule.
 
 > [!NOTE]
-> This Front Door configuration uses best practices for global HTTP/HTTPS load balancing and health monitoring.
+> The sample uses the Standard tier, accepts the configured HTTP/HTTPS
+> protocols, forwards using the incoming protocol, and does not enable HTTPS
+> redirect. Review TLS, origin access, WAF, health probes, and other security
+> controls for your workload; this is not a production security baseline.
 
 <p align="center">
     <img width="700" alt="image" src="https://github.com/user-attachments/assets/2571f8a5-a5d3-4785-9b50-71275a31ab77">

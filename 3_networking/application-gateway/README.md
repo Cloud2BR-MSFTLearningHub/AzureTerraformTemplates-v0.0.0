@@ -11,7 +11,12 @@ Last updated: 2026-02-09
 > This template contains Terraform configurations to create and manage an Azure Application Gateway with its associated components including public IP, backend pool, and request routing rules.
 
 > [!NOTE]
-> The Application Gateway configuration uses Standard_v2 SKU, providing enhanced features like autoscaling, zone redundancy, and Web Application Firewall.
+> This sample uses Standard_v2 with a fixed capacity of two, an HTTP listener,
+> and an empty backend pool. It does not configure autoscaling, availability
+> zones, TLS termination, or a Web Application Firewall. WAF requires an
+> appropriate WAF SKU and policy; see
+> [Application Gateway v2](https://learn.microsoft.com/en-us/azure/application-gateway/overview-v2).
+> Adapt the sample and supply a backend before using it.
 
 <p align="center">
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/d2f8a37d-f1bc-4da5-9fff-eb8e89905315">

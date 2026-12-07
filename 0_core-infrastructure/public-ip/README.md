@@ -8,6 +8,12 @@ Last updated: 2026-02-09
 
 ------------------------------------------
 
+> [!WARNING]
+> The sample variable file specifies Basic, which retired September 30, 2025
+> for Azure Resource Manager deployments (with limited exceptions). Use
+> Standard and static allocation for a new deployment, and review the
+> [migration guidance and exceptions](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-basic-upgrade-guidance).
+
 > This template contains Terraform configurations to create and manage an Azure Public IP with dependencies on a Resource Group. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]
@@ -34,8 +40,8 @@ Below is a list of variables used in this template, their expected values, types
 | `resource_group_name` | The name of the Azure Resource Group to associate the Public IP with. | string | `"my-resource-group"` |
 | `public_ip_name` | The name of the Azure Public IP to create. | string | `"my-public-ip"` |
 | `location` | The Azure region where the Public IP will be created. | string | `"East US"` |
-| `allocation_method` | The allocation method for the Public IP (Static or Dynamic). | string | `"Static"` |
-| `sku` | The SKU of the Public IP (Basic or Standard). | string | `"Basic"` |
+| `allocation_method` | The allocation method; Standard requires Static. | string | `"Static"` |
+| `sku` | The SKU of the Public IP. The example variable file still uses retired Basic. | string | `"Standard"` |
 | `subscription_id` | The Azure subscription ID to use for the AzureRM provider. | string | `"your-subscription-id"` |
 | `tags` | A map of tags to assign to the resources. | map | `{ "env": "dev" }` |
 

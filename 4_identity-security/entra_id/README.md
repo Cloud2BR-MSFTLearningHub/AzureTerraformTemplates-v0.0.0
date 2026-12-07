@@ -8,10 +8,10 @@ Last updated: 2026-02-09
 
 ------------------------------------------
 
-> This template contains Terraform configurations to create and manage a Microsoft Entra ID application registration (tenant-level). Optionally creates a service principal, a client secret, and (optionally) assigns an Azure RBAC role at a provided scope.
+> This template creates a Microsoft Entra ID application registration and can optionally create a service principal and client secret. It does not create an Azure RBAC role assignment.
 
 > [!NOTE]
-> No Azure resource group is required unless you choose a resource-group RBAC scope (because the RG must already exist for role assignment).
+> No Azure resource group is required for this tenant-level template. Protect Terraform state, which may contain the client secret.
 
 <img width="1898" height="987" alt="image" src="https://github.com/user-attachments/assets/0bb658e3-a617-4132-8d99-c2bd4efe38ca" />
 
@@ -21,7 +21,7 @@ Last updated: 2026-02-09
 
 - **main.tf**: Creates the application registration, optional service principal, and optional client secret.
 - **variables.tf**: Defines the input variables used in the Terraform configuration.
-- **provider.tf**: Configures the AzureRM and AzureAD providers.
+- **provider.tf**: Configures the AzureAD provider.
 - **terraform.tfvars**: Provides example values for the variables defined in `variables.tf`.
 - **outputs.tf**: Defines outputs such as the application client ID, object IDs, and the client secret.
 
@@ -56,7 +56,7 @@ Below is a list of variables used in this template, their expected values, types
    terraform plan
    ```
 
-   > Keep your `terraform.tfvars` minimal: set only `app_display_name`, and explicitly opt-in to optional resources (service principal, client secret, RBAC scope) when you need them.
+   > Review the optional service principal and client secret settings in `terraform.tfvars`. Azure RBAC assignments require a separate configuration.
 
 3. Apply:
 

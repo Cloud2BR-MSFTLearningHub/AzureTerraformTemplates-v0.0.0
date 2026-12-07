@@ -8,6 +8,12 @@ Last updated: 2026-02-09
 
 ----------
 
+> [!IMPORTANT]
+> The example inputs specify Kubernetes 1.32, whose standard AKS support
+> ended in March 2026. LTS requires explicit enrollment and is not configured
+> here. Select a currently supported version available in your region and
+> plan upgrades; see [AKS version support](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions).
+
 > This template contains Terraform configurations to create and manage an Azure Kubernetes Service (AKS) cluster with dependencies on a Resource Group, Virtual Network, and Subnet. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]
