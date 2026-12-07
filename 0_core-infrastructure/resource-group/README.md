@@ -26,8 +26,8 @@ Below is a list of variables used in this template, their expected values, types
 | --- | --- | --- | --- |
 | `resource_group_name` | The name of the Azure Resource Group to create. | string | `"my-resource-group"` |
 | `location` | The Azure region where the Resource Group will be created. | string | `"East US"` |
-| `environment` | The environment for the Resource Group (e.g., dev, prod). | string | `"dev"` |
-| `enable_logging` | Whether to enable logging for the Resource Group. | bool | `true` |
+| `environment` | Unused by the current configuration. | string | `"dev"` |
+| `enable_logging` | Unused by the current configuration; it does not enable logging. | bool | `true` |
 | `tags` | A map of tags to assign to the Resource Group. | map | `{ "env": "dev" }` |
 
 <!-- START BADGE -->

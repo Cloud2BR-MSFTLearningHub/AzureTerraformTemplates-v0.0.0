@@ -11,7 +11,7 @@ Last updated: 2026-02-09
 > This template contains Terraform configurations to create and manage MongoDB Atlas with Azure network peering. Below is a description of the files and the variables used in this template.
 
 > [!IMPORTANT]
-> Please review the [list of deployment known errors](/1_storage-databases/mongo-atlas/known_errors.md) in case any guidance is needed.
+> Please review the [list of deployment known errors](./known_errors.md) in case any guidance is needed.
 
 <details>
 <summary><b>List of References </b> (Click to expand)</summary>
@@ -48,12 +48,13 @@ Last updated: 2026-02-09
 </p>
 
 > [!TIP]
-> For this demostration, I used promotional codes that I found for MongoDB Atlas that will give you $100 FREE MONGODB credits: `GETATLAS`
+> MongoDB Atlas pricing and promotional offers can change. Verify current
+> availability and terms directly with MongoDB before estimating costs.
 
 ## Prerequisites
 
 - An `Azure subscription is required`. All other resources, including instructions for creating a Resource Group, are provided in this workshop.
-- `Contributor role assigned or any custom role that allows`: access to manage all resources, and the ability to deploy resources within subscription.
+- Azure permissions for the chosen resources and peering, plus the required Atlas organization and project permissions.
 - If you choose to use the Terraform approach, please ensure that:
   - [Terraform is installed on your local machine](https://developer.hashicorp.com/terraform/tutorials/azure-get-started/install-cli#install-terraform).
   - [Install the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) to work with both Terraform and Azure commands.
@@ -126,7 +127,12 @@ Below is a list of variables used in this template, their expected values, types
 
 ## How it works 
 
-> Overall, to set up network peering between Azure and MongoDB Atlas using Terraform, start by creating a MongoDB Atlas account, project, network container, and cluster. Ensure you have an Azure virtual network (VNet) configured and [grant necessary permissions to the Azure service principal to enable it to peer with MongoDB Atlas](#permissions-required). Deploy the VNet peering module to establish the connection between the Azure VNet and MongoDB Atlas, making sure the CIDR blocks do not overlap to avoid conflicts. You can use this template, and run the stardard terraform commands to deploy the infrastrcture, click [here if you need more information about it](https://github.com/MicrosoftCloudEssentials-LearningHub/AzureTerraformTemplates-v0.0.0/tree/mongo-atlas?tab=readme-ov-file#how-to-execute-it) <br/>
+> Set up an Atlas account and the required Azure and Atlas permissions, then
+> inspect the template's resource group, VNet, Atlas project, network
+> container, cluster, and peering resources. Ensure their address ranges do
+> not overlap. The five-minute delay in the example is not a readiness
+> guarantee. Follow the [repository Terraform workflow](../../README.md#how-to-execute-it)
+> and validate connectivity after deployment.
 
 <https://github.com/user-attachments/assets/95f0c5cd-b1b9-422d-a32d-4cfdb98a5a1e>
 

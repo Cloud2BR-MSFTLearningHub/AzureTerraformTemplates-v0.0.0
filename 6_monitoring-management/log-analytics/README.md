@@ -10,6 +10,11 @@ Last updated: 2026-02-17
 
 > This template contains Terraform configurations to create an Azure Log Analytics workspace.
 
+> When admin members are configured, this sample creates workspace role
+> assignments. The deployment identity needs role-assignment permissions;
+> Contributor alone is insufficient. Verify the selected role and scope, and
+> review the plan before applying.
+
 <img width="650" alt="image" src="https://github.com/user-attachments/assets/33236836-83f2-485f-ac21-2d50f0fd3250" />
 
 <img width="650" alt="image" src="https://github.com/user-attachments/assets/31c6dfe7-ad1c-4107-a598-ded77e303414" />
@@ -46,7 +51,7 @@ az login
 terraform init -upgrade
 terraform validate
 terraform plan
-terraform apply -auto-approve
+terraform apply
 ```
 
 <!-- START BADGE -->

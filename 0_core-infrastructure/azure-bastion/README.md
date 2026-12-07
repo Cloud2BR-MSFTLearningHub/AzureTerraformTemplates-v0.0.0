@@ -35,11 +35,10 @@ Below is a list of variables used in this template, their expected values, types
 | `location` | The Azure region where the Resource Group will be created. | string | `"East US"` |
 | `vnet_name` | The name of the Virtual Network. | string | `"my-vnet"` |
 | `vnet_address_space` | The address space for the Virtual Network. | list(string) | `["10.0.0.0/16"]` |
-| `subnet_name` | The name of the Subnet. | string | `"my-subnet"` |
+| `subnet_name` | Unused input; the subnet name is hard-coded to `AzureBastionSubnet`. | string | `"AzureBastionSubnet"` |
 | `subnet_address_prefixes` | The address prefixes for the Subnet. | list(string) | `["10.0.1.0/24"]` |
 | `public_ip_name` | The name of the Public IP. | string | `"my-public-ip"` |
 | `bastion_name` | The name of the Bastion Host. | string | `"my-bastion"` |
-| `bastion_dns_name` | The DNS name for the Bastion Host. | string | `"my-bastion-dns"` |
 | `tags` | A map of tags to assign to the resources. | map | `{ "env": "dev" }` |
 
 <!-- START BADGE -->

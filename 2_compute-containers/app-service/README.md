@@ -10,8 +10,15 @@ Last updated: 2026-02-09
 
 > This template contains Terraform configurations to create and manage an Azure App Service with dependencies on a Resource Group and App Service Plan. Below is a description of the files and the variables used in this template.
 
+> [!IMPORTANT]
+> The `runtime_stack` input is not used by this sample: the Linux web app has
+> an empty `site_config` and does not deploy application code. The Node 14
+> value in the example inputs is historical, not a supported-runtime
+> recommendation. Configure a currently supported application stack before
+> deploying code; see [App Service runtime support](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs).
+
 > [!NOTE]
-> The App Service depends on the Resource Group and App Service Plan. Terraform ensures that these resources are created before the App Service by using the `depends_on` argument in the configuration.
+> The App Service references the Resource Group and App Service Plan, establishing implicit dependencies.
 
 <p align="center">
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/fa963614-5ed4-437f-abb5-b71f248cfcc1">
@@ -20,7 +27,7 @@ Last updated: 2026-02-09
 
 ## File Descriptions
 
-- **main.tf**: Contains the main configuration for creating the Azure App Service and the resources it depends on.
+- **maint.tf**: Contains the main configuration for creating the Azure App Service and the resources it depends on.
 - **variables.tf**: Defines the input variables used in the Terraform configuration.
 - **provider.tf**: Configures the Azure provider to interact with Azure resources.
 - **terraform.tfvars**: Provides default values for the variables defined in `variables.tf`.
@@ -37,7 +44,7 @@ Below is a list of variables used in this template, their expected values, types
 | `app_service_plan_name` | The name of the Azure App Service Plan to create. | string | `"my-app-service-plan"` |
 | `app_service_name` | The name of the Azure App Service to create. | string | `"my-app-service"` |
 | `app_service_sku` | The SKU of the App Service Plan. | string | `"B1"` |
-| `runtime_stack` | The runtime stack for the App Service. | string | `"NODE\|14-lts"` |
+| `runtime_stack` | Historical input, currently unused by the configuration. | string | `"NODE\|14-lts"` |
 | `tags` | A map of tags to assign to the resources. | map | `{ "env": "dev" }` |
 
 <!-- START BADGE -->

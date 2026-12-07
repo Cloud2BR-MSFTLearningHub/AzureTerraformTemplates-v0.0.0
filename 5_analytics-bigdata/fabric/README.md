@@ -19,6 +19,14 @@ Last updated: 2026-02-17
 > - PowerShell: `$env:TF_VAR_admin_members='["user@domain.com"]'`
 > - PowerShell (auto): keep `use_current_user_as_admin = true` and omit `admin_members`.
 
+> The current configuration always reads `azuread_user.current`, even when
+> explicit `admin_members` are supplied or automatic selection is disabled.
+> An identity that is not an Entra user, such as a service principal, can
+> therefore fail that lookup. Adapt and validate the Terraform configuration
+> for non-user automation rather than assuming explicit members bypass it.
+> The resource name is also sanitized to lowercase letters and digits, so it
+> differs from the hyphenated intermediate name shown below.
+
 > [!NOTE]
 >
 > - The Fabric capacity resource is created via the AzAPI provider using the ARM resource type `Microsoft.Fabric/capacities@2023-11-01`.
@@ -80,7 +88,7 @@ Last updated: 2026-02-17
 4. Apply:
 
    ```sh
-   terraform apply -auto-approve
+   terraform apply
    ```
 
 <!-- START BADGE -->

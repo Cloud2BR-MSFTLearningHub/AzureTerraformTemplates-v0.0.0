@@ -8,6 +8,13 @@ Last updated: 2026-02-09
 
 ----------
 
+> [!WARNING]
+> The sample uses Ubuntu Server 18.04 LTS, which is outside standard support,
+> and enables password authentication. Choose a currently supported image and
+> an appropriate authentication method before deployment. See Microsoft's
+> [Ubuntu 18.04 support guidance](https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/linux/upgrade-canonical-ubuntu-18dot04-lts).
+> Terraform state can contain administrator credentials; protect it.
+
 > This template contains Terraform configurations to create and manage an Azure Virtual Machine with dependencies on a Resource Group, Virtual Network, and Subnet. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]

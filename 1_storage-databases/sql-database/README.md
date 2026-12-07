@@ -8,6 +8,13 @@ Last updated: 2026-02-09
 
 ----------
 
+> [!IMPORTANT]
+> The configured database SKU is hard-coded as `Basic`; the `sku_name` input
+> does not change it. The example uses a PowerShell local-exec delay, which
+> requires PowerShell on the machine running Terraform and does not guarantee
+> service readiness. Protect state and provide a unique administrator
+> password securely rather than committing it to variable files.
+
 > This template contains Terraform configurations to create and manage an Azure SQL Database with dependencies on a Resource Group and SQL Server. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]
@@ -23,7 +30,7 @@ Last updated: 2026-02-09
 - **variables.tf**: Defines the input variables used in the Terraform configuration.
 - **provider.tf**: Configures the Azure provider to interact with Azure resources.
 - **terraform.tfvars**: Provides default values for the variables defined in `variables.tf`.
-- **outputs.tf**: Defines the outputs of the Terraform configuration, such as the SQL Server name, SQL Database name, and associated Resource Group.
+- **output.tf**: Defines the outputs of the Terraform configuration.
 
 ## Variables
 
@@ -34,10 +41,10 @@ Below is a list of variables used in this template, their expected values, types
 | `resource_group_name` | The name of the Azure Resource Group to associate the SQL Database with. | string | `"my-resource-group"` |
 | `location` | The Azure region where the Resource Group will be created. | string | `"East US"` |
 | `sql_server_name` | The name of the Azure SQL Server to create. | string | `"my-sql-server"` |
-| `administrator_login` | The administrator login name for the SQL Server. | string | `"adminuser"` |
-| `administrator_login_password` | The administrator login password for the SQL Server. | string | `"P@ssw0rd123"` |
+| `admin_username` | The administrator login name for the SQL Server. | string | `"adminuser"` |
+| `admin_password` | The administrator login password for the SQL Server. Supply securely. | string | `"your-secret"` |
 | `sql_database_name` | The name of the Azure SQL Database to create. | string | `"mydatabase"` |
-| `sku_name` | The SKU name for the SQL Database (e.g., S0, S1, P1). | string | `"S1"` |
+| `sku_name` | Currently unused input; the database SKU is hard-coded to Basic. | string | `"Basic"` |
 | `subscription_id` | The Azure subscription ID to use for the AzureRM provider. | string | `"your-subscription-id"` |
 | `tags` | A map of tags to assign to the resources. | map | `{ "env": "dev" }` |
 

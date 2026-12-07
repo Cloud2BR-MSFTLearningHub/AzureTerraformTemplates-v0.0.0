@@ -35,7 +35,9 @@ Last updated: 2026-02-09
 ```
 
 > [!TIP]
-> Ensure you have added the user, group, or identity to the Atlas organization. This issue can also be resolved by leveraging public and private keys to connect. Check [this for more information about it](
+> Check the Atlas authentication method, organization membership, API access
+> list, and required roles for the identity or API key. See the
+> [Atlas provider authentication documentation](https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs).
 
 ## Internal Server Error
 
@@ -56,8 +58,9 @@ Last updated: 2026-02-09
 ```
 
 > [!TIP]
-> Please ensure you have configured the Terraform module correctly. You can use [this template as a guide](/1_storage-databases/mongo-atlas/main.tf).
-> Also, make sure you have created the service principal with the correct permissions. [Validate the connection before continuing, as shown in the video](https://github.com/MicrosoftCloudEssentials-LearningHub/AzureTerraformTemplates-v0.0.0/tree/main/1_storage-databases/mongo-atlas#permissions-required).
+> Check the [template](./main.tf), network configuration, and the
+> [required permissions](./README.md#permissions-required). A 500 error can
+> also originate from the service; consult Atlas support if it persists.
  
 <!-- START BADGE -->
 <div align="center">

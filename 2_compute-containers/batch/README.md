@@ -35,7 +35,7 @@ Below is a list of variables used in this template, their expected values, types
 | `location` | The Azure region where the Resource Group will be created. | string | `"East US"` |
 | `storage_account_name` | The name of the Azure Storage Account to create. | string | `"mystorageaccount"` |
 | `batch_account_name` | The name of the Azure Batch Account to create. | string | `"mybatchaccount"` |
-| `tags` | A map of tags to assign to the resources. | map | `{ "env": "dev" }` |
+| `tags` | Unused by the current configuration; it does not tag the resources. | map | `{ "env": "dev" }` |
 
 <!-- START BADGE -->
 <div align="center">

@@ -7,6 +7,14 @@
 > select a supported version, and verify provider compatibility and upgrade
 > requirements before deployment or migration.
 
+> [!IMPORTANT]
+> The configuration generates the administrator login and password and
+> hard-codes the SKU, backup retention, high availability, maintenance window,
+> and storage settings. The similarly named inputs listed below are currently
+> unused and changing them will not alter the server. Review and adapt the
+> configuration before deployment. Generated credentials are stored in
+> Terraform state; protect access to that state.
+
 
 Costa Rica
 
@@ -41,6 +49,7 @@ Below is a list of variables used in this template, their expected values, types
 | --- | --- | --- | --- |
 | `resource_group_name` | The name of the Resource Group to associate the MySQL Flexible Server with. | string | `"example-resources"` |
 | `location` | The region where the Resource Group will be created. | string | `"West US"` |
+| `mysql_flexible_server_name` | The name of the MySQL Flexible Server. | string | `"example-mysql"` |
 | `administrator_login` | The administrator login for the MySQL server. | string | `"adminuser"` |
 | `administrator_password` | The administrator password for the MySQL server. | string | `"P@ssw0rd1234!"` |
 | `sku_name` | The SKU name for the MySQL server. | string | `"GP_Standard_D2ds_v4"` |
