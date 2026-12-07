@@ -10,6 +10,15 @@ Last updated: 2026-02-17
 
 > This repository is part of a series of repositories, with each repository dedicated to a specific version. This repository focuses exclusively on version 0.0.0. This is the initial version of the template, showcasing sample Terraform templates for deploying and managing Azure resources. These templates are provided as starting points and should be customized to meet your specific requirements and use cases.
 
+> [!WARNING]
+> Some samples target retired or retiring services and are not deployable as
+> written: [PostgreSQL Single Server](./1_storage-databases/postgresql/) has
+> retired, and [CDN Standard from Microsoft (classic)](./3_networking/cdn/)
+> no longer supports new profile creation. The
+> [Linux Consumption Function App](./2_compute-containers/function-app/)
+> uses a plan retiring in 2028. Check each sample and current service lifecycle
+> before use; these templates have not been comprehensively deployment-tested.
+
 <details>
 <summary><b>List of References </b> (Click to expand)</summary>
 

@@ -8,10 +8,18 @@ Last updated: 2026-02-09
 
 ----------
 
+> [!IMPORTANT]
+> This sample creates a Linux Consumption (`Y1`) plan, which retires
+> September 30, 2028. Plan migration to a supported hosting option such as
+> Flex Consumption; this template does not configure Flex. It also does not
+> deploy function code or explicitly configure a language stack. Select and
+> configure a supported stack for your application. See
+> [Azure Functions runtime support](https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions).
+
 > This template contains Terraform configurations to create and manage Azure Functions with dependencies on a Resource Group, Storage Account, and App Service Plan. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]
-> The Azure Functions depend on the Resource Group, Storage Account, and App Service Plan. Terraform ensures that these resources are created before the Azure Functions by using the `depends_on` argument in the configuration.
+> The Function App references the Resource Group, Storage Account, and App Service Plan, establishing implicit dependencies.
 
 <p align="center">
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/f1b6b070-f241-4aa4-9c3f-253bc3d336f2">
@@ -37,7 +45,6 @@ Below is a list of variables used in this template, their expected values, types
 | `storage_account_name` | The name of the Azure Storage Account to create. | string | `"mystorageaccount"` |
 | `app_service_plan_name` | The name of the Azure App Service Plan to create. | string | `"my-app-service-plan"` |
 | `function_app_name` | The name of the Azure Function App to create. | string | `"my-function-app"` |
-| `runtime_stack` | The runtime stack for the Function App. | string | `"NODE\|14-lts"` |
 | `tags` | A map of tags to assign to the resources. | map | `{ "env": "dev" }` |
 
 <!-- START BADGE -->

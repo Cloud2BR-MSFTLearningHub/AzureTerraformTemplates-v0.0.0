@@ -8,6 +8,14 @@ Last updated: 2026-02-09
 
 ----------
 
+> [!WARNING]
+> The sample uses Azure CDN Standard from Microsoft (classic), which no longer
+> supports new profile creation and retires September 30, 2027. Do not use
+> this template for a new profile. Use
+> [Azure Front Door Standard or Premium](https://learn.microsoft.com/en-us/azure/frontdoor/migration-faq);
+> see the separate [Front Door template](../../3_networking/front-door/) for a
+> starting point and review its settings before deployment.
+
 > This template contains Terraform configurations to create and manage an Azure CDN profile and endpoint.
 
 <p align="center">

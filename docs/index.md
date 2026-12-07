@@ -5,6 +5,11 @@ This learning hub organizes the repository's sample Terraform configurations for
 !!! warning
     These are examples, not production-ready blueprints. A successful `terraform plan` does not prove a deployment is secure, compliant, affordable, recoverable, or appropriate for your workload. Review every variable and resource before applying it to a shared or production subscription.
 
+    The PostgreSQL Single Server example targets a retired service. CDN
+    Standard from Microsoft (classic) no longer supports new profiles and
+    retires September 30, 2027. The Linux Consumption Functions plan retires
+    September 30, 2028. See the [repository overview](https://github.com/Cloud2BR-MSFTLearningHub/AzureTerraformTemplates-v0.0.0#azure-terraform-deployment--sample-templates-version-000) and individual sample READMEs for details.
+
 ```mermaid
 flowchart TB
   A[Select and understand a sample] --> B[Adapt variables, architecture, and controls]

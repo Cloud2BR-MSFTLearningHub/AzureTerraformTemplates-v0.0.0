@@ -8,6 +8,14 @@ Last updated: 2026-02-09
 
 ----------
 
+> [!WARNING]
+> **Historical example; do not deploy.** This configuration targets Azure
+> Database for PostgreSQL - Single Server, which retired on March 28, 2025.
+> It also contains a self-referencing dependency and is not a Flexible Server
+> template. Use [Azure Database for PostgreSQL Flexible Server](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview)
+> and a current provider configuration for new deployments. This sample has not
+> been migrated or tested.
+
 > This template contains Terraform configurations to create and manage PostgreSQL Server with dependencies on a Resource Group and other necessary resources. Below is a description of the files and the variables used in this template.
 
 > [!NOTE]
@@ -24,7 +32,7 @@ Last updated: 2026-02-09
 - **variables.tf**: Defines the input variables used in the Terraform configuration.
 - **provider.tf**: Configures the provider to interact with the database resources.
 - **terraform.tfvars**: Provides default values for the variables defined in `variables.tf`.
-- **outputs.tf**: Defines the outputs of the Terraform configuration, such as the PostgreSQL Server name and administrator login.
+- **output.tf**: Defines outputs for the server and database names.
 
 ## Variables
 
@@ -37,11 +45,6 @@ Below is a list of variables used in this template, their expected values, types
 | `postgresql_server_name` | The name of the PostgreSQL server. | string | `"example-postgresql"` |
 | `admin_username` | The administrator login for the PostgreSQL server. | string | `"adminuser"` |
 | `admin_password` | The administrator password for the PostgreSQL server. | string | `"P@ssw0rd1234!"` |
-| `sku_name` | The SKU name for the PostgreSQL server. | string | `"B_Gen5_1"` |
-| `postgresql_version` | The version of PostgreSQL. | string | `"11"` |
-| `backup_retention_days` | The number of days to retain backups. | number | `7` |
-| `geo_redundant_backup_enabled` | Whether geo-redundant backup is enabled. | bool | `false` |
-| `auto_grow_enabled` | Whether auto-grow is enabled. | bool | `true` |
 | `ssl_enforcement_enabled` | Whether SSL enforcement is enabled. | bool | `true` |
 | `subscription_id` | The subscription ID to use for the provider. | string | `"your-subscription-id"` |
 
