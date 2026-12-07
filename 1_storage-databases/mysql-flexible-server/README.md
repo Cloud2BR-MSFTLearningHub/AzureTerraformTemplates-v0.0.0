@@ -1,5 +1,13 @@
 # Terraform Template - MySQL Flexible Server
 
+> **Version planning:** This template defaults to the AzureRM `8.0.21` value for
+> MySQL 8.0. Azure standard support for MySQL 8.0 ends January 31, 2027; extended
+> support is automatically charged for running servers after that date. Review the
+> [version support policy](https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy),
+> select a supported version, and verify provider compatibility and upgrade
+> requirements before deployment or migration.
+
+
 Costa Rica
 
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/) [Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
